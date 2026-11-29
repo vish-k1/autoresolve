@@ -100,7 +100,10 @@ export const ComplaintDetailPage: React.FC = () => {
   const timeline = useMemo<TimelineEvent[]>(() => {
     if (!complaint) return [];
     const events: TimelineEvent[] = [];
+    const hasReviewRequests = complaint.review_requests.length > 0;
     complaint.status_updates.forEach((u) => {
+      // The review request itself is shown below with its outcome; skip the duplicate status row.
+      if (hasReviewRequests && u.new_status === ComplaintStatus.REVIEW_REQUESTED) return;
       const meta = STATUS_META[u.new_status];
       events.push({
         id: `s${u.id}`,

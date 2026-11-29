@@ -147,7 +147,7 @@ export const AnalyticsPage: React.FC = () => {
               <ResponsiveContainer>
                 <BarChart data={statusData} layout="vertical" margin={{ top: 0, right: 32, left: 8, bottom: 0 }} barCategoryGap={6}>
                   <XAxis type="number" hide allowDecimals={false} />
-                  <YAxis type="category" dataKey="name" width={118} axisLine={false} tickLine={false} tick={axis} />
+                  <YAxis type="category" dataKey="name" width={118} interval={0} axisLine={false} tickLine={false} tick={axis} />
                   <Tooltip content={<ChartTooltip />} cursor={{ fill: '#f2f4f7' }} />
                   <Bar dataKey="value" name="Complaints" radius={[0, 6, 6, 0]} maxBarSize={22} label={{ position: 'right', fill: '#344054', fontSize: 12, fontWeight: 600 }}>
                     {statusData.map((d) => <Cell key={d.name} fill={d.color} />)}
@@ -167,7 +167,7 @@ export const AnalyticsPage: React.FC = () => {
               <ResponsiveContainer>
                 <BarChart data={resolution} layout="vertical" margin={{ top: 0, right: 40, left: 8, bottom: 0 }}>
                   <XAxis type="number" hide />
-                  <YAxis type="category" dataKey="name" width={84} axisLine={false} tickLine={false} tick={axis} />
+                  <YAxis type="category" dataKey="name" width={84} interval={0} axisLine={false} tickLine={false} tick={axis} />
                   <Tooltip content={<ChartTooltip unit="days" />} cursor={{ fill: '#f2f4f7' }} />
                   <Bar dataKey="value" name="Avg." fill="#8b5cf6" radius={[0, 6, 6, 0]} maxBarSize={24} label={{ position: 'right', fill: '#344054', fontSize: 12, formatter: (v: number) => `${v}d` }} />
                 </BarChart>

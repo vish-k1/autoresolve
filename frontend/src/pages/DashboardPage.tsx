@@ -99,7 +99,7 @@ export const DashboardPage: React.FC = () => {
             ? 'Here is where your complaints stand.'
             : role === UserRole.CLASS_TEACHER
               ? 'Complaints assigned to you and raised in your divisions.'
-              : 'A department-wide view of every open complaint.'
+              : 'A department-wide view of every complaint.'
         }
         actions={
           isStudent ? (
@@ -168,11 +168,11 @@ export const DashboardPage: React.FC = () => {
         <Card className="lg:col-span-3">
           <CardHeader title="By category" description="Which areas generate the most complaints" />
           {categoryData.length ? (
-            <div className="h-[240px] px-3 py-4">
+            <div className="px-3 py-4" style={{ height: Math.max(200, categoryData.length * 38 + 32) }}>
               <ResponsiveContainer>
                 <BarChart data={categoryData} layout="vertical" margin={{ top: 0, right: 24, bottom: 0, left: 8 }} barCategoryGap={10}>
                   <XAxis type="number" hide allowDecimals={false} />
-                  <YAxis type="category" dataKey="name" width={92} axisLine={false} tickLine={false} tick={{ fill: '#475467', fontSize: 12.5 }} />
+                  <YAxis type="category" dataKey="name" width={92} interval={0} axisLine={false} tickLine={false} tick={{ fill: '#475467', fontSize: 12.5 }} />
                   <Tooltip cursor={{ fill: '#f2f4f7' }} content={<ChartTooltip />} />
                   <Bar dataKey="value" name="Complaints" fill="#6366f1" radius={[0, 6, 6, 0]} maxBarSize={26} label={{ position: 'right', fill: '#344054', fontSize: 12, fontWeight: 600 }} />
                 </BarChart>
