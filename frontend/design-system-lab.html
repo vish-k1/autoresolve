@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoResolve — Design System Component Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;510;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* === COLOR TOKENS === */
+      /* Brand */
+      --accent-indigo: #5e6ad2;
+      --accent-violet: #7c5cbf;
+      --accent-hover: #6d7ae0;
+      
+      /* Semantic Colors */
+      --success: #22c55e;
+      --warning: #eab308;
+      --error: #ef4444;
+      
+      /* Status Colors */
+      --status-submitted: #9ca3af;
+      --status-assigned: #3b82f6;
+      --status-in-progress: #6366f1;
+      --status-under-review: #a855f7;
+      --status-resolved: #22c55e;
+      --status-closed: #6b7280;
+      --status-review-requested: #eab308;
+      --status-escalated: #ef4444;
+      
+      /* Backgrounds */
+      --bg-marketing: #0d0d0e;
+      --bg-panel: #131314;
+      --bg-surface: #191a1b;
+      --bg-hover: #1e1f20;
+      --bg-input: rgba(255,255,255,0.02);
+      --bg-button-ghost: rgba(255,255,255,0.02);
+      --bg-button-subtle: rgba(255,255,255,0.04);
+      --bg-button-toolbar: rgba(255,255,255,0.05);
+      --bg-badge-subtle: rgba(255,255,255,0.05);
+      --bg-overlay: rgba(0,0,0,0.7);
+      
+      /* Text */
+      --text-primary: #f4f4f5;
+      --text-secondary: #d4d4d8;
+      --text-tertiary: #a1a1aa;
+      --text-quaternary: #71717a;
+      
+      /* Borders */
+      --border-subtle: rgba(255,255,255,0.04);
+      --border-standard: rgba(255,255,255,0.08);
+      --border-prominent: rgba(255,255,255,0.12);
+      --border-solid: rgba(255,255,255,0.16);
+      
+      /* Shadows */
+      --shadow-subtle: 0 1px 2px rgba(0,0,0,0.3);
+      --shadow-surface: 0 4px 8px rgba(0,0,0,0.4);
+      --shadow-inset: inset 0 1px 2px rgba(0,0,0,0.3);
+      --shadow-elevated: 0 8px 24px rgba(0,0,0,0.5);
+      --shadow-dialog: 0 16px 48px rgba(0,0,0,0.6);
+      --shadow-focus: 0 0 0 3px rgba(94,106,210,0.3);
+      
+      /* Typography */
+      --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-feature-primary: "cv01", "ss03";
+      --font-weight-primary: 510;
+      
+      /* Type Scale */
+      --text-h1: clamp(2.25rem, 2rem + 1vw, 3rem);
+      --text-h2: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      --text-h3: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+      --text-body: 1rem;
+      --text-body-emphasis: 1.125rem;
+      --text-body-medium: 0.9375rem;
+      --text-small: 0.875rem;
+      --text-caption: 0.8125rem;
+      --text-caption-lg: 0.875rem;
+      --text-micro: 0.75rem;
+      
+      /* Line Heights */
+      --leading-tight: 1.2;
+      --leading-snug: 1.33;
+      --leading-normal: 1.5;
+      --leading-relaxed: 1.6;
+      
+      /* Spacing */
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      
+      /* Border Radius */
+      --radius-micro: 2px;
+      --radius-standard: 6px;
+      --radius-comfortable: 8px;
+      --radius-card: 10px;
+      --radius-panel: 14px;
+      --radius-large: 18px;
+      --radius-pill: 9999px;
+      --radius-circle: 50%;
+      
+      /* Transitions */
+      --transition-fast: 80ms ease;
+      --transition-normal: 120ms ease;
+      --transition-slow: 200ms ease;
+      
+      /* Z-Index */
+      --z-dropdown: 100;
+      --z-modal-backdrop: 600;
+      --z-modal: 700;
+      --z-tooltip: 800;
+      --z-toast: 900;
+      
+      /* Breakpoints */
+      --bp-sm: 640px;
+      --bp-md: 768px;
+      --bp-lg: 1024px;
+      --bp-xl: 1280px;
+      --bp-2xl: 1536px;
+    }
+    
+    * {
+      box-sizing: border-box;
+      border-color: var(--border-standard);
+    }
+    
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-solid) var(--bg-panel);
+    }
+    
+    html::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    
+    html::-webkit-scrollbar-track {
+      background: var(--bg-panel);
+    }
+    
+    html::-webkit-scrollbar-thumb {
+      background: var(--border-solid);
+      border-radius: 4px;
+      border: 2px solid var(--bg-panel);
+    }
+    
+    html::-webkit-scrollbar-thumb:hover {
+      background: rgba(255,255,255,0.12);
+    }
+    
+    html::-webkit-scrollbar-corner {
+      background: var(--bg-panel);
+    }
+    
+    body {
+      background-color: var(--bg-marketing);
+      color: var(--text-secondary);
+      font-family: var(--font-primary);
+      font-feature-settings: "cv01", "ss03";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: var(--leading-relaxed);
+    }
+    
+    /* === COMPONENT CLASSES === */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-standard);
+      border-radius: var(--radius-card);
+      transition: all var(--transition-slow);
+    }
+    
+    .card:hover {
+      background-color: rgba(255,255,255,0.04);
+      border-color: var(--border-prominent);
+    }
+    
+    .card-featured {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-standard);
+      border-radius: var(--radius-panel);
+      transition: all var(--transition-slow);
+    }
+    
+    .card-featured:hover {
+      background-color: rgba(255,255,255,0.04);
+      border-color: var(--border-prominent);
+    }
+    
+    .card-panel {
+      background-color: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-standard);
+      border-radius: var(--radius-large);
+      transition: all var(--transition-slow);
+    }
+    
+    .card-panel:hover {
+      border-color: var(--border-prominent);
+    }
+    
+    .card-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    
+    .card-title {
+      font-size: 1.25rem;
+      line-height: 1.33;
+      font-weight: 590;
+      font-feature-settings: "cv01", "ss03";
+      color: var(--text-primary);
+    }
+    
+    .card-content {
+      padding: 24px;
+    }
+    
+    .card-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border-subtle);
+      background-color: rgba(255,255,255,0.02);
+      border-bottom-left-radius: var(--radius-card);
+      border-bottom-right-radius: var(--radius-card);
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 510;
+      font-feature-settings: "cv01", "ss03";
+      border-radius: var(--radius-comfortable);
+      transition: all var(--transition-fast);
+      user-select: none;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .btn-ghost {
+      background-color: rgba(255,255,255,0.02);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-standard);
+      padding: 8px 16px;
+    }
+    
+    .btn-ghost:hover:not(:disabled) {
+      background-color: rgba(255,255,255,0.04);
+      color: var(--text-primary);
+      border-color: var(--border-prominent);
+    }
+    
+    .btn-subtle {
+      background-color: rgba(255,255,255,0.04);
+      color: var(--text-tertiary);
+      padding: 4px 12px;
+    }
+    
+    .btn-subtle:hover:not(:disabled) {
+      background-color: rgba(255,255,255,0.06);
+      color: var(--text-secondary);
+    }
+    
+    .btn-primary {
+      background-color: var(--accent-indigo);
+      color: var(--text-primary);
+      padding: 8px 16px;
+    }
+    
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+    }
+    
+    .btn-primary:active:not(:disabled) {
+      background-color: #4a56b8;
+    }
+    
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+      background-color: rgba(255,255,255,0.03);
+      color: var(--text-primary);
+      border: 1px solid var(--border-standard);
+    }
+    
+    .btn-icon:hover:not(:disabled) {
+      background-color: rgba(255,255,255,0.05);
+      border-color: var(--border-prominent);
+    }
+    
+    .btn-icon.small {
+      width: 32px;
+      height: 32px;
+    }
+    
+    .btn-pill {
+      background-color: transparent;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-prominent);
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 510;
+      font-feature-settings: "cv01", "ss03";
+    }
+    
+    .btn-pill:hover:not(:disabled) {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    
+    .btn-pill.active {
+      background-color: rgba(94,106,210,0.15);
+      color: var(--accent-violet);
+      border-color: rgba(94,106,210,0.3);
+    }
+    
+    .btn-toolbar {
+      background-color: rgba(255,255,255,0.05);
+      color: var(--text-quaternary);
+      padding: 4px 8px;
+      border-radius: 2px;
+      border: 1px solid var(--border-subtle);
+      font-size: 11px;
+      line-height: 1.4;
+      font-weight: 510;
+      font-feature-settings: "cv01", "ss03";
+      box-shadow: var(--shadow-subtle);
+    }
+    
+    .btn-toolbar:hover:not(:disabled) {
+      background-color: rgba(255,255,255,0.08);
+      color: var(--text-tertiary);
+    }
+    
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      background-color: rgba(255,255,255,0.02);
+      color: var(--text-primary);
+      border: 1px solid var(--border-standard);
+      border-radius: var(--radius-comfortable);
+      transition: all var(--transition-fast);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    
+    .input:hover {
+      border-color: var(--border-prominent);
+    }
+    
+    .input:focus {
+      outline: none;
+      border-color: var(--accent-violet);
+      box-shadow: var(--shadow-focus);
+      background-color: rgba(255,255,255,0.03);
+    }
+    
+    .input:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .label {
+      display: block;
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 510;
+      font-feature-settings: "cv01", "ss03";
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    
+    .select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 40px;
+    }
+    
+    textarea.input {
+      resize: vertical;
+      min-height: 100px;
+    }
+    
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      line-height: 1.4;
+      font-weight: 510;
+      font-feature-settings: "cv01", "ss03";
+      border-radius: 9999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    
+    .badge-pill {
+      background-color: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-standard);
+    }
+    
+    .badge-success {
+      background-color: var(--success);
+      color: white;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 10px;
+    }
+    
+    .badge-subtle {
+      background-color: rgba(255,255,255,0.05);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 2px;
+      font-size: 10px;
+    }
+    
+    .badge-status {
+      padding: 4px 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 500;
+      font-feature-settings: "cv01", "ss03";
+    }
+    
+    .badge-status.submitted { background-color: rgba(156,163,175,0.15); color: #9ca3af; border: 1px solid rgba(156,163,175,0.2); }
+    .badge-status.assigned { background-color: rgba(59,130,246,0.15); color: #3b82f6; border: 1px solid rgba(59,130,246,0.2); }
+    .badge-status.in_progress { background-color: rgba(99,102,241,0.15); color: #6366f1; border: 1px solid rgba(99,102,241,0.2); }
+    .badge-status.under_review { background-color: rgba(168,85,247,0.15); color: #a855f7; border: 1px solid rgba(168,85,247,0.2); }
+    .badge-status.resolved { background-color: rgba(34,197,94,0.15); color: #22c55e; border: 1px solid rgba(34,197,94,0.2); }
+    .badge-status.closed { background-color: rgba(107,114,128,0.15); color: #6b7280; border: 1px solid rgba(107,114,128,0.2); }
+    .badge-status.review_requested { background-color: rgba(234,179,8,0.15); color: #eab308; border: 1px solid rgba(234,179,8,0.2); }
+    .badge-status.escalated { background-color: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
+    
+    .badge-overdue {
+      background-color: rgba(239,68,68,0.15);
+      color: #ef4444;
+      border: 1px solid rgba(239,68,68,0.2);
+      font-size: 11px;
+      font-weight: 510;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .table-container {
+      overflow-x: auto;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-standard);
+      background-color: rgba(255,255,255,0.02);
+    }
+    
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      line-height: 1.6;
+      font-feature-settings: "cv01", "ss03";
+    }
+    
+    .table th {
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 510;
+      font-feature-settings: "cv01", "ss03";
+      color: var(--text-quaternary);
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-standard);
+      background-color: rgba(255,255,255,0.02);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+    
+    .table tbody tr {
+      transition: background-color var(--transition-fast);
+    }
+    
+    .table tbody tr:hover {
+      background-color: rgba(255,255,255,0.03);
+    }
+    
+    .table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    
+    .table .tracking-id {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-violet);
+    }
+    
+    .table .truncate {
+      max-width: 300px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--border-standard);
+      border-top-color: var(--accent-violet);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    
+    .loading-spinner.large {
+      width: 32px;
+      height: 32px;
+      border-width: 4px;
+    }
+    
+    .loading-skeleton {
+      background: linear-gradient(90deg, var(--bg-surface) 25%, var(--bg-hover) 50%, var(--bg-surface) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: var(--radius-standard);
+    }
+    
+    .page-loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+    }
+    
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--text-tertiary);
+    }
+    
+    .empty-state-icon {
+      width: 48px;
+      height: 48px;
+      color: var(--text-quaternary);
+      margin-bottom: 16px;
+    }
+    
+    .empty-state-title {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      font-weight: 590;
+      font-feature-settings: "cv01", "ss03";
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    
+    .empty-state-description {
+      font-size: 1rem;
+      line-height: 1.6;
+      font-feature-settings: "cv01", "ss03";
+      color: var(--text-tertiary);
+      max-width: 280px;
+    }
+    
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-overlay);
+      z-index: var(--z-modal-backdrop);
+      animation: fadeIn 0.2s ease;
+    }
+    
+    .modal {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: var(--z-modal);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-standard);
+      border-radius: var(--radius-panel);
+      box-shadow: var(--shadow-dialog);
+      max-width: 90vw;
+      max-height: 90vh;
+      overflow: hidden;
+      animation: slideUp 0.2s ease;
+    }
+    
+    .modal.small { width: 400px; }
+    .modal.medium { width: 560px; }
+    .modal.large { width: 720px; }
+    .modal.full { width: 90vw; max-width: 1200px; }
+    
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    
+    .modal-title {
+      font-size: 1.25rem;
+      line-height: 1.33;
+      font-weight: 590;
+      font-feature-settings: "cv01", "ss03";
+      color: var(--text-primary);
+    }
+    
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--text-tertiary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    
+    .modal-close:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    
+    .modal-content {
+      padding: 24px;
+      max-height: calc(90vh - 120px);
+      overflow-y: auto;
+    }
+    
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border-subtle);
+      background-color: rgba(255,255,255,0.02);
+      border-bottom-left-radius: var(--radius-panel);
+      border-bottom-right-radius: var(--radius-panel);
+    }
+    
+    .dropdown {
+      position: absolute;
+      z-index: var(--z-dropdown);
+      min-width: 200px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-standard);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-dialog);
+      overflow: hidden;
+      animation: fadeIn 0.2s ease;
+    }
+    
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      font-size: 15px;
+      line-height: 1.5;
+      font-feature-settings: "cv01", "ss03";
+      color: var(--text-secondary);
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    
+    .dropdown-item:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    
+    .dropdown-divider {
+      height: 1px;
+      background-color: var(--border-subtle);
+      margin: 4px 0;
+    }
+    
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-standard);
+      gap: 4px;
+    }
+    
+    .tab {
+      padding: 10px 12px;
+      font-size: 15px;
+      line-height: 1.5;
+      font-feature-settings: "cv01", "ss03";
+      color: var(--text-tertiary);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: all var(--transition-fast);
+      background: none;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      cursor: pointer;
+    }
+    
+    .tab:hover {
+      color: var(--text-secondary);
+    }
+    
+    .tab.active {
+      color: var(--accent-violet);
+      border-bottom-color: var(--accent-violet);
+    }
+    
+    .tab:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--bg-panel), rgba(0,0,0,0.1) 0px 4px 12px;
+      border-radius: var(--radius-comfortable);
+    }
+    
+    .tabs-pill {
+      display: flex;
+      gap: 4px;
+      background-color: rgba(255,255,255,0.02);
+      padding: 4px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-standard);
+    }
+    
+    .tab-pill {
+      padding: 6px 12px;
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 510;
+      font-feature-settings: "cv01", "ss03";
+      color: var(--text-tertiary);
+      border-radius: 9999px;
+      transition: all var(--transition-fast);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .tab-pill:hover {
+      color: var(--text-secondary);
+    }
+    
+    .tab-pill.active {
+      background-color: var(--bg-panel);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-subtle);
+    }
+    
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-comfortable);
+      font-size: 15px;
+      line-height: 1.5;
+      font-feature-settings: "cv01", "ss03";
+      color: var(--text-tertiary);
+      transition: all var(--transition-fast);
+      text-decoration: none;
+    }
+    
+    .nav-link:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    
+    .nav-link.active {
+      background-color: rgba(94,106,210,0.15);
+      color: var(--accent-violet);
+      border: 1px solid rgba(94,106,210,0.2);
+    }
+    
+    /* === UTILITY CLASSES === */
+    .text-primary { color: var(--text-primary); }
+    .text-secondary { color: var(--text-secondary); }
+    .text-tertiary { color: var(--text-tertiary); }
+    .text-quaternary { color: var(--text-quaternary); }
+    .text-accent { color: var(--accent-violet); }
+    .text-accent-hover { color: var(--accent-hover); }
+    .text-muted { color: var(--text-tertiary); }
+    .text-success { color: var(--success); }
+    .text-warning { color: var(--warning); }
+    .text-error { color: var(--error); }
+    
+    .bg-marketing { background-color: var(--bg-marketing); }
+    .bg-panel { background-color: var(--bg-panel); }
+    .bg-surface { background-color: var(--bg-surface); }
+    .bg-hover { background-color: var(--bg-hover); }
+    
+    .border-subtle { border-color: var(--border-subtle); }
+    .border-standard { border-color: var(--border-standard); }
+    .border-prominent { border-color: var(--border-prominent); }
+    
+    .shadow-subtle { box-shadow: var(--shadow-subtle); }
+    .shadow-surface { box-shadow: var(--shadow-surface); }
+    .shadow-inset { box-shadow: var(--shadow-inset); }
+    .shadow-elevated { box-shadow: var(--shadow-elevated); }
+    .shadow-dialog { box-shadow: var(--shadow-dialog); }
+    .shadow-focus { box-shadow: var(--shadow-focus); }
+    
+    .focus-ring {
+      outline: none;
+    }
+    .focus-ring:focus-visible {
+      box-shadow: 0 0 0 2px var(--bg-panel), rgba(0,0,0,0.1) 0px 4px 12px;
+      border-radius: var(--radius-comfortable);
+    }
+    
+    .font-h1 { font-size: var(--text-h1); line-height: var(--leading-tight); font-weight: 590; font-feature-settings: "cv01", "ss03"; }
+    .font-h2 { font-size: var(--text-h2); line-height: var(--leading-tight); font-weight: 590; font-feature-settings: "cv01", "ss03"; }
+    .font-h3 { font-size: var(--text-h3); line-height: var(--leading-snug); font-weight: 590; font-feature-settings: "cv01", "ss03"; }
+    .font-body { font-size: var(--text-body); line-height: var(--leading-relaxed); font-feature-settings: "cv01", "ss03"; }
+    .font-body-emphasis { font-size: var(--text-body-emphasis); line-height: var(--leading-relaxed); font-feature-settings: "cv01", "ss03"; }
+    .font-body-medium { font-size: var(--text-body-medium); line-height: var(--leading-relaxed); font-feature-settings: "cv01", "ss03"; }
+    .font-small { font-size: var(--text-small); line-height: var(--leading-normal); font-feature-settings: "cv01", "ss03"; }
+    .font-caption { font-size: var(--text-caption); line-height: var(--leading-normal); font-feature-settings: "cv01", "ss03"; }
+    .font-caption-lg { font-size: var(--text-caption-lg); line-height: var(--leading-normal); font-weight: 510; font-feature-settings: "cv01", "ss03"; }
+    .font-micro { font-size: var(--text-micro); line-height: var(--leading-normal); font-weight: 510; font-feature-settings: "cv01", "ss03"; }
+    .font-mono { font-family: var(--font-mono); }
+    .font-mono-body { font-family: var(--font-mono); font-size: var(--text-body-medium); }
+    .font-display { font-family: var(--font-display); }
+    
+    .font-semibold { font-weight: 590; }
+    .font-medium { font-weight: 510; }
+    
+    /* Animations */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, -48%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+    
+    /* Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    
+    .section {
+      padding: 64px 0;
+    }
+    
+    .section-title {
+      font-size: 1.5rem;
+      line-height: 1.33;
+      font-weight: 590;
+      font-feature-settings: "cv01", "ss03";
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    
+    .section-desc {
+      font-size: 1rem;
+      line-height: 1.6;
+      font-feature-settings: "cv01", "ss03";
+      color: var(--text-tertiary);
+      max-width: 600px;
+    }
+    
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    
+    .variant-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    
+    .icon-sm { width: 16px; height: 16px; }
+    .icon-lg { width: 24px; height: 24px; }
+    .icon-xl { width: 32px; height: 32px; }
+    
+    /* Code blocks */
+    pre {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-standard);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    
+    code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: rgba(255,255,255,0.05);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    
+    pre code {
+      background: none;
+      padding: 0;
+    }
+    
+    .token.comment { color: var(--text-quaternary); }
+    .token.keyword { color: #a855f7; }
+    .token.string { color: #22c55e; }
+    .token.function { color: #5e6ad2; }
+    .token.class-name { color: #f43f5e; }
+    .token.property { color: #f59e0b; }
+    .token.attr-name { color: #06b6d4; }
+    .token.attr-value { color: #22c55e; }
+    .token.punctuation { color: var(--text-tertiary); }
+    
+    /* Color swatches */
+    .color-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-standard);
+      border-radius: var(--radius-comfortable);
+      margin-bottom: 8px;
+    }
+    
+    .color-preview {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-comfortable);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+    
+    .color-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    
+    .color-name {
+      font-size: 13px;
+      font-weight: 510;
+      font-feature-settings: "cv01", "ss03";
+      color: var(--text-primary);
+    }
+    
+    .color-value {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+    
+    /* State indicators */
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 12px;
+    }
+    
+    .state-card {
+      padding: 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-standard);
+      border-radius: var(--radius-comfortable);
+      text-align: center;
+    }
+    
+    .state-card .icon {
+      margin: 0 auto 8px;
+    }
+    
+    .state-card .label {
+      font-size: 12px;
+      font-weight: 510;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 bg-bg-panel border-b border-border-subtle">
+    <div class="container">
+      <div class="flex h-16 items-center justify-between">
+        <a href="#" class="flex items-center gap-2 font-display text-text-primary">
+          <svg class="h-8 w-8 text-accent-violet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <shield x="2" y="2" width="20" height="20" rx="2"/>
+            <path d="M12 22V12M12 22L7 17M12 22L17 17"/>
+          </svg>
+          <span class="font-semibold">AutoResolve</span>
+        </a>
+        <div class="flex items-center gap-4">
+          <span class="font-small text-text-tertiary">Design System v1.0</span>
+          <button class="btn-ghost" onclick="document.getElementById('tweaks').classList.toggle('hidden')">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 1v4M12 19v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M1 12h4M19 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+            Tweaks
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-12 lg:py-16">
+    <!-- Hero -->
+    <section class="mb-16 lg:mb-24">
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="font-h1 text-text-primary mb-4">AutoResolve Design System</h1>
+        <p class="font-body-emphasis text-text-tertiary mb-8">
+          Linear-inspired dark mode component library for the AutoResolve complaint management platform.
+          Built with CSS custom properties, zero dependencies, and accessibility-first principles.
+        </p>
+        <div class="flex items-center justify-center gap-4 flex-wrap">
+          <span class="badge-pill">CSS Variables</span>
+          <span class="badge-pill">Zero Dependencies</span>
+          <span class="badge-pill">WCAG AA</span>
+          <span class="badge-pill">Dark Mode Only</span>
+          <span class="badge-pill">Inter Variable (cv01/ss03)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tweaks Panel -->
+    <div id="tweaks" class="fixed bottom-4 right-4 z-50 bg-bg-surface border border-border-standard rounded-panel shadow-dialog p-4 w-72 hidden">
+      <h3 class="font-body-medium font-semibold text-text-primary mb-4">Design Tweaks</h3>
+      <div class="space-y-4">
+        <div>
+          <label class="label">Density</label>
+          <div class="tabs-pill">
+            <button class="tab-pill active" data-density="comfortable">Comfortable</button>
+            <button class="tab-pill" data-density="compact">Compact</button>
+            <button class="tab-pill" data-density="spacious">Spacious</button>
+          </div>
+        </div>
+        <div>
+          <label class="label">Accent Hue</label>
+          <div class="flex gap-2">
+            <button class="w-8 h-8 rounded-circle border-2 border-border-standard" style="background:#5e6ad2" data-hue="indigo"></button>
+            <button class="w-8 h-8 rounded-circle border-2 border-border-standard" style="background:#7c5cbf" data-hue="violet"></button>
+            <button class="w-8 h-8 rounded-circle border-2 border-border-standard" style="background:#06b6d4" data-hue="cyan"></button>
+            <button class="w-8 h-8 rounded-circle border-2 border-border-standard" style="background:#f43f5e" data-hue="rose"></button>
+            <button class="w-8 h-8 rounded-circle border-2 border-border-standard" style="background:#22c55e" data-hue="emerald"></button>
+          </div>
+        </div>
+        <div>
+          <label class="label">Border Radius</label>
+          <div class="tabs-pill">
+            <button class="tab-pill active" data-radius="standard">Standard</button>
+            <button class="tab-pill" data-radius="sharp">Sharp</button>
+            <button class="tab-pill" data-radius="rounded">Rounded</button>
+          </div>
+        </div>
+        <div>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="reduced-motion" class="w-4 h-4 rounded border-border-standard text-accent-violet focus:ring-accent-violet bg-bg-input">
+            <span class="font-small text-text-secondary">Reduced Motion</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color Tokens -->
+    <section class="section">
+      <div class="mb-8">
+        <h2 class="section-title">Color Tokens</h2>
+        <p class="section-desc">Semantic color system with brand accent, status states, and adaptive backgrounds.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+        <div>
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Brand & Semantic</h3>
+          <div class="space-y-3">
+            <div class="color-swatch"><div class="color-preview" style="background:var(--accent-indigo)"></div><div class="color-info"><span class="color-name">Primary Accent</span><span class="color-value">var(--accent-indigo) #5e6ad2</span></div></div>
+            <div class="color-swatch"><div class="color-preview" style="background:var(--accent-violet)"></div><div class="color-info"><span class="color-name">Secondary Accent</span><span class="color-value">var(--accent-violet) #7c5cbf</span></div></div>
+            <div class="color-swatch"><div class="color-preview" style="background:var(--success)"></div><div class="color-info"><span class="color-name">Success</span><span class="color-value">var(--success) #22c55e</span></div></div>
+            <div class="color-swatch"><div class="color-preview" style="background:var(--warning)"></div><div class="color-info"><span class="color-name">Warning</span><span class="color-value">var(--warning) #eab308</span></div></div>
+            <div class="color-swatch"><div class="color-preview" style="background:var(--error)"></div><div class="color-info"><span class="color-name">Error</span><span class="color-value">var(--error) #ef4444</span></div></div>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Status Colors</h3>
+          <div class="space-y-3">
+            <div class="color-swatch"><div class="color-preview" style="background:var(--status-submitted)"></div><div class="color-info"><span class="color-name">Submitted</span><span class="color-value">var(--status-submitted) #9ca3af</span></div></div>
+            <div class="color-swatch"><div class="color-preview" style="background:var(--status-assigned)"></div><div class="color-info"><span class="color-name">Assigned</span><span class="color-value">var(--status-assigned) #3b82f6</span></div></div>
+            <div class="color-swatch"><div class="color-preview" style="background:var(--status-in-progress)"></div><div class="color-info"><span class="color-name">In Progress</span><span class="color-value">var(--status-in-progress) #6366f1</span></div></div>
+            <div class="color-swatch"><div class="color-preview" style="background:var(--status-under-review)"></div><div class="color-info"><span class="color-name">Under Review</span><span class="color-value">var(--status-under-review) #a855f7</span></div></div>
+            <div class="color-swatch"><div class="color-preview" style="background:var(--status-resolved)"></div><div class="color-info"><span class="color-name">Resolved</span><span class="color-value">var(--status-resolved) #22c55e</span></div></div>
+            <div class="color-swatch"><div class="color-preview" style="background:var(--status-escalated)"></div><div class="color-info"><span class="color-name">Escalated</span><span class="color-value">var(--status-escalated) #ef4444</span></div></div>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Backgrounds & Borders</h3>
+          <div class="space-y-3">
+            <div class="color-swatch"><div class="color-preview" style="background:var(--bg-marketing)"></div><div class="color-info"><span class="color-name">Marketing (Page)</span><span class="color-value">var(--bg-marketing) #0d0d0e</span></div></div>
+            <div class="color-swatch"><div class="color-preview" style="background:var(--bg-panel)"></div><div class="color-info"><span class="color-name">Panel (Sidebar/Header)</span><span class="color-value">var(--bg-panel) #131314</span></div></div>
+            <div class="color-swatch"><div class="color-preview" style="background:var(--bg-surface)"></div><div class="color-info"><span class="color-name">Surface (Cards)</span><span class="color-value">var(--bg-surface) #191a1b</span></div></div>
+            <div class="color-swatch"><div class="color-preview" style="background:var(--bg-hover)"></div><div class="color-info"><span class="color-name">Hover</span><span class="color-value">var(--bg-hover) #1e1f20</span></div></div>
+            <div class="color-swatch"><div class="color-preview" style="background:var(--border-standard)"></div><div class="color-info"><span class="color-name">Border Standard</span><span class="color-value">var(--border-standard) rgba(255,255,255,0.08)</span></div></div>
+          </div>
+        </div>
+      </div>
+      
+      <details class="card-featured p-6">
+        <summary class="cursor-pointer font-body-medium font-semibold text-text-primary flex items-center justify-between">
+          Show CSS Variable Definitions
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <pre class="mt-4"><code class="token comment">:root {
+  /* Brand */
+  --accent-indigo: #5e6ad2;
+  --accent-violet: #7c5cbf;
+  --accent-hover: #6d7ae0;
+  
+  /* Semantic */
+  --success: #22c55e;
+  --warning: #eab308;
+  --error: #ef4444;
+  
+  /* Status */
+  --status-submitted: #9ca3af;
+  --status-assigned: #3b82f6;
+  --status-in-progress: #6366f1;
+  --status-under-review: #a855f7;
+  --status-resolved: #22c55e;
+  --status-closed: #6b7280;
+  --status-review-requested: #eab308;
+  --status-escalated: #ef4444;
+  
+  /* Backgrounds */
+  --bg-marketing: #0d0d0e;
+  --bg-panel: #131314;
+  --bg-surface: #191a1b;
+  --bg-hover: #1e1f20;
+  --bg-input: rgba(255,255,255,0.02);
+  --bg-overlay: rgba(0,0,0,0.7);
+  
+  /* Text */
+  --text-primary: #f4f4f5;
+  --text-secondary: #d4d4d8;
+  --text-tertiary: #a1a1aa;
+  --text-quaternary: #71717a;
+  
+  /* Borders */
+  --border-subtle: rgba(255,255,255,0.04);
+  --border-standard: rgba(255,255,255,0.08);
+  --border-prominent: rgba(255,255,255,0.12);
+  
+  /* Typography */
+  --font-primary: 'Inter', system-ui, sans-serif;
+  --font-feature-primary: "cv01", "ss03";
+  --font-weight-primary: 510;
+}</code></pre>
+      </details>
+    </section>
+
+    <!-- Typography -->
+    <section class="section border-t border-border-subtle">
+      <div class="mb-8">
+        <h2 class="section-title">Typography</h2>
+        <p class="section-desc">Inter Variable with cv01/ss03 features, weight 510 signature. Scale uses clamp() for fluid responsiveness.</p>
+      </div>
+      
+      <div class="space-y-6">
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Display & Headings</h3>
+          <div class="space-y-4">
+            <div class="p-4 bg-bg-panel rounded-comfortable">
+              <h1 class="font-h1 text-text-primary">H1 — Page Title</h1>
+              <code class="font-micro text-text-quaternary mt-2 block">font-h1 → clamp(2.25rem, 2rem + 1vw, 3rem)</code>
+            </div>
+            <div class="p-4 bg-bg-panel rounded-comfortable">
+              <h2 class="font-h2 text-text-primary">H2 — Section Title</h2>
+              <code class="font-micro text-text-quaternary mt-2 block">font-h2 → clamp(1.5rem, 1.25rem + 1vw, 2rem)</code>
+            </div>
+            <div class="p-4 bg-bg-panel rounded-comfortable">
+              <h3 class="font-h3 text-text-primary">H3 — Card Title</h3>
+              <code class="font-micro text-text-quaternary mt-2 block">font-h3 → clamp(1.125rem, 1rem + 0.5vw, 1.25rem)</code>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Body Text</h3>
+          <div class="space-y-4">
+            <div class="p-4 bg-bg-panel rounded-comfortable">
+              <p class="font-body text-text-primary">Body — Primary text for paragraphs and content. <span class="font-semibold">Weight 510</span> with <code>font-feature-settings: "cv01", "ss03"</code> for distinctive character shapes.</p>
+              <code class="font-micro text-text-quaternary mt-2 block">font-body → 1rem / 1.6</code>
+            </div>
+            <div class="p-4 bg-bg-panel rounded-comfortable">
+              <p class="font-body-emphasis text-text-primary">Body Emphasis — Slightly larger for important callouts.</p>
+              <code class="font-micro text-text-quaternary mt-2 block">font-body-emphasis → 1.125rem / 1.6</code>
+            </div>
+            <div class="p-4 bg-bg-panel rounded-comfortable">
+              <p class="font-body-medium text-text-secondary">Body Medium — Default UI text, labels, descriptions.</p>
+              <code class="font-micro text-text-quaternary mt-2 block">font-body-medium → 0.9375rem / 1.5</code>
+            </div>
+            <div class="p-4 bg-bg-panel rounded-comfortable">
+              <p class="font-small text-text-tertiary">Small — Secondary metadata, timestamps, helper text.</p>
+              <code class="font-micro text-text-quaternary mt-2 block">font-small → 0.875rem / 1.5</code>
+            </div>
+            <div class="p-4 bg-bg-panel rounded-comfortable">
+              <p class="font-caption-lg font-semibold text-text-quaternary uppercase tracking-wider">Caption — Table headers, category labels.</p>
+              <code class="font-micro text-text-quaternary mt-2 block">font-caption-lg → 0.875rem / 1.5 / weight 510</code>
+            </div>
+            <div class="p-4 bg-bg-panel rounded-comfortable">
+              <p class="font-mono-body font-medium text-accent-violet">Monospace — Tracking IDs, code, technical data.</p>
+              <code class="font-micro text-text-quaternary mt-2 block">font-mono-body → Inter Variable mono / weight 500</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buttons -->
+    <section class="section border-t border-border-subtle">
+      <div class="mb-8">
+        <h2 class="section-title">Buttons</h2>
+        <p class="section-desc">Six variants for every action hierarchy. All use weight 510, cv01/ss03 features, 120ms transitions.</p>
+      </div>
+      
+      <div class="space-y-8">
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Primary Actions</h3>
+          <div class="variant-row">
+            <button class="btn-primary">Primary</button>
+            <button class="btn-primary" disabled>Disabled</button>
+            <button class="btn-primary"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> With Icon</button>
+            <button class="btn-primary"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Right Icon</button>
+          </div>
+        </div>
+        
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Secondary Actions</h3>
+          <div class="variant-row">
+            <button class="btn-ghost">Ghost</button>
+            <button class="btn-ghost" disabled>Disabled</button>
+            <button class="btn-ghost"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> With Icon</button>
+            <button class="btn-subtle">Subtle</button>
+            <button class="btn-subtle" disabled>Disabled</button>
+          </div>
+        </div>
+        
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Special Variants</h3>
+          <div class="variant-row">
+            <button class="btn-icon" aria-label="Settings"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M1 12h4M19 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></button>
+            <button class="btn-icon small" aria-label="Close"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            <button class="btn-pill">Pill</button>
+            <button class="btn-pill active">Active Pill</button>
+            <button class="btn-toolbar">Toolbar</button>
+            <button class="btn-toolbar"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> With Icon</button>
+          </div>
+        </div>
+        
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">States</h3>
+          <div class="variant-row">
+            <button class="btn-primary">Default</button>
+            <button class="btn-primary" style="background:var(--accent-hover)">Hover</button>
+            <button class="btn-primary" style="background:#4a56b8">Active</button>
+            <button class="btn-primary" disabled>Disabled</button>
+            <button class="btn-primary" style="opacity:0.5; cursor:progress;"><div class="loading-spinner" style="margin-right:8px"></div>Loading</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form Elements -->
+    <section class="section border-t border-border-subtle">
+      <div class="mb-8">
+        <h2 class="section-title">Form Elements</h2>
+        <p class="section-desc">Input, Textarea, Select, Checkbox with validation states and accessibility attributes.</p>
+      </div>
+      
+      <div class="component-grid">
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Input</h3>
+          <div class="space-y-4">
+            <div>
+              <label class="label">Default</label>
+              <input type="text" class="input" placeholder="Enter text...">
+            </div>
+            <div>
+              <label class="label">With Error</label>
+              <input type="text" class="input border-error focus:border-error focus:ring-error" value="Invalid input" aria-invalid="true" aria-describedby="error-1">
+              <p id="error-1" class="mt-1 text-sm text-error" role="alert">This field is required</p>
+            </div>
+            <div>
+              <label class="label">With Helper</label>
+              <input type="text" class="input" placeholder="Helper text below" aria-describedby="helper-1">
+              <p id="helper-1" class="mt-1 text-sm text-text-tertiary">Helper text appears here</p>
+            </div>
+            <div>
+              <label class="label">Disabled</label>
+              <input type="text" class="input" value="Disabled input" disabled>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Textarea</h3>
+          <div class="space-y-4">
+            <div>
+              <label class="label">Default</label>
+              <textarea class="input" rows="4" placeholder="Enter description..."></textarea>
+            </div>
+            <div>
+              <label class="label">With Error</label>
+              <textarea class="input border-error focus:border-error focus:ring-error" rows="4" aria-invalid="true" aria-describedby="error-2"></textarea>
+              <p id="error-2" class="mt-1 text-sm text-error" role="alert">Minimum 20 characters required</p>
+            </div>
+            <div>
+              <label class="label">Disabled</label>
+              <textarea class="input" rows="4" disabled>Disabled textarea</textarea>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Select</h3>
+          <div class="space-y-4">
+            <div>
+              <label class="label">Default</label>
+              <select class="input select">
+                <option value="">Select an option</option>
+                <option value="1">Option 1</option>
+                <option value="2">Option 2</option>
+                <option value="3">Option 3</option>
+              </select>
+            </div>
+            <div>
+              <label class="label">With Error</label>
+              <select class="input select border-error focus:border-error focus:ring-error" aria-invalid="true" aria-describedby="error-3">
+                <option value="">Select an option</option>
+                <option value="1">Option 1</option>
+              </select>
+              <p id="error-3" class="mt-1 text-sm text-error" role="alert">Please select a valid option</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Checkbox</h3>
+          <div class="space-y-3">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" class="h-4 w-4 rounded border-border-standard text-accent-violet focus:ring-accent-violet focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-panel mt-0.5">
+              <div>
+                <span class="font-body-medium text-text-primary">Standard checkbox</span>
+                <p class="text-sm text-text-tertiary mt-0.5">With description text</p>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" checked class="h-4 w-4 rounded border-border-standard text-accent-violet focus:ring-accent-violet focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-panel mt-0.5">
+              <span class="font-body-medium text-text-primary">Checked</span>
+            </label>
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" disabled class="h-4 w-4 rounded border-border-standard text-accent-violet focus:ring-accent-violet focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-panel mt-0.5 opacity-50">
+              <span class="font-body-medium text-text-tertiary">Disabled</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <section class="section border-t border-border-subtle">
+      <div class="mb-8">
+        <h2 class="section-title">Cards</h2>
+        <p class="section-desc">Three variants for different content densities and emphasis levels.</p>
+      </div>
+      
+      <div class="component-grid">
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Default Card</h3>
+          <div class="card p-4">
+            <p class="font-body text-text-secondary">Standard card for general content. Subtle hover elevation.</p>
+          </div>
+          <code class="font-micro text-text-quaternary mt-3 block">.card</code>
+        </div>
+        
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Featured Card</h3>
+          <div class="card-featured p-4">
+            <p class="font-body text-text-secondary">Elevated radius for primary content sections. Used for dashboards, analytics.</p>
+          </div>
+          <code class="font-micro text-text-quaternary mt-3 block">.card-featured</code>
+        </div>
+        
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Panel Card</h3>
+          <div class="card-panel p-4">
+            <p class="font-body text-text-secondary">Subtle background for grouped controls, settings panels, sidebars.</p>
+          </div>
+          <code class="font-micro text-text-quaternary mt-3 block">.card-panel</code>
+        </div>
+      </div>
+      
+      <div class="card-featured p-6 mt-8">
+        <h3 class="font-body-medium font-semibold text-text-primary mb-4">Card Anatomy</h3>
+        <div class="card-featured">
+          <div class="card-header">
+            <h4 class="card-title">Card Title</h4>
+          </div>
+          <div class="card-content">
+            <p class="font-body text-text-secondary">Card content area with consistent padding.</p>
+          </div>
+          <div class="card-footer">
+            <div class="flex items-center justify-end gap-3">
+              <button class="btn-ghost">Cancel</button>
+              <button class="btn-primary">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Badges -->
+    <section class="section border-t border-border-subtle">
+      <div class="mb-8">
+        <h2 class="section-title">Badges</h2>
+        <p class="section-desc">Status indicators, category labels, and metadata tags.</p>
+      </div>
+      
+      <div class="space-y-8">
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Status Badges</h3>
+          <div class="variant-row">
+            <span class="badge-status submitted">Submitted</span>
+            <span class="badge-status assigned">Assigned</span>
+            <span class="badge-status in_progress">In Progress</span>
+            <span class="badge-status under_review">Under Review</span>
+            <span class="badge-status resolved">Resolved</span>
+            <span class="badge-status closed">Closed</span>
+            <span class="badge-status review_requested">Review Requested</span>
+            <span class="badge-status escalated">Escalated</span>
+          </div>
+        </div>
+        
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Category & Utility Badges</h3>
+          <div class="variant-row">
+            <span class="badge-pill">Category Label</span>
+            <span class="badge-success">1</span>
+            <span class="badge-subtle">SUB</span>
+            <span class="badge-overdue">Overdue</span>
+          </div>
+          <div class="variant-row mt-4">
+            <span class="badge-pill flex items-center gap-1"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><shield x="2" y="2" width="20" height="20" rx="2"/></svg> Against Teacher</span>
+            <span class="badge-pill flex items-center gap-1" style="border-color:rgba(239,68,68,0.3); color:#ef4444"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><shield x="2" y="2" width="20" height="20" rx="2"/></svg> Against HOD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tables -->
+    <section class="section border-t border-border-subtle">
+      <div class="mb-8">
+        <h2 class="section-title">Tables</h2>
+        <p class="section-desc">Data-dense tables with hover states, sorting indicators, and responsive overflow.</p>
+      </div>
+      
+      <div class="card-featured p-6">
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Tracking ID</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Assigned</th>
+                <th>Created</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-mono-body font-medium text-accent-violet">ARC-2024-001</td>
+                <td class="text-text-primary max-w-xs truncate">Projector not working in Room 301</td>
+                <td><span class="badge-pill">Facilities</span></td>
+                <td><span class="badge-status in_progress">In Progress</span></td>
+                <td class="text-text-secondary">Dr. Sharma</td>
+                <td class="font-small text-text-tertiary">Jan 15, 2024</td>
+                <td class="text-right"><a href="#" class="font-body-medium font-medium text-accent-violet hover:text-accent-hover">View</a></td>
+              </tr>
+              <tr>
+                <td class="font-mono-body font-medium text-accent-violet">ARC-2024-002</td>
+                <td class="text-text-primary max-w-xs truncate">Lab equipment damaged</td>
+                <td><span class="badge-pill">Lab</span></td>
+                <td><span class="badge-status resolved">Resolved</span></td>
+                <td class="text-text-secondary">Prof. Kumar</td>
+                <td class="font-small text-text-tertiary">Jan 14, 2024</td>
+                <td class="text-right"><a href="#" class="font-body-medium font-medium text-accent-violet hover:text-accent-hover">View</a></td>
+              </tr>
+              <tr>
+                <td class="font-mono-body font-medium text-accent-violet">ARC-2024-003</td>
+                <td class="text-text-primary max-w-xs truncate">Cleaning schedule not followed</td>
+                <td><span class="badge-pill">Cleaning</span></td>
+                <td>
+                  <span class="badge-status assigned">Assigned</span>
+                  <span class="badge-overdue ml-1">Overdue</span>
+                </td>
+                <td class="text-text-secondary">Ms. Patel</td>
+                <td class="font-small text-text-tertiary">Jan 13, 2024</td>
+                <td class="text-right"><a href="#" class="font-body-medium font-medium text-accent-violet hover:text-accent-hover">View</a></td>
+              </tr>
+              <tr>
+                <td class="font-mono-body font-medium text-accent-violet">ARC-2024-004</td>
+                <td class="text-text-primary max-w-xs truncate">Timetable conflict Year 2</td>
+                <td><span class="badge-pill">Timetable</span></td>
+                <td><span class="badge-status review_requested">Review Requested</span></td>
+                <td class="text-text-secondary">Dr. Singh</td>
+                <td class="font-small text-text-tertiary">Jan 12, 2024</td>
+                <td class="text-right"><a href="#" class="font-body-medium font-medium text-accent-violet hover:text-accent-hover">View</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modals & Overlays -->
+    <section class="section border-t border-border-subtle">
+      <div class="mb-8">
+        <h2 class="section-title">Modals & Overlays</h2>
+        <p class="section-desc">Dialog, dropdown, and toast patterns with proper focus management.</p>
+      </div>
+      
+      <div class="component-grid">
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Modal Dialog</h3>
+          <button class="btn-primary" onclick="openDemoModal()">Open Modal</button>
+        </div>
+        
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Dropdown</h3>
+          <div class="relative">
+            <button class="btn-ghost" id="dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+              Open Dropdown
+            </button>
+            <div id="demo-dropdown" class="dropdown hidden absolute right-0 mt-1" role="menu">
+              <button class="dropdown-item" role="menuitem"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> Add Item</button>
+              <button class="dropdown-item" role="menuitem"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg> Edit</button>
+              <button class="dropdown-item" role="menuitem"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Download</button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item text-error" role="menuitem"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Delete</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Tabs</h3>
+          <div class="tabs" role="tablist">
+            <button class="tab active" role="tab" aria-selected="true">Details</button>
+            <button class="tab" role="tab" aria-selected="false">Timeline</button>
+            <button class="tab" role="tab" aria-selected="false">Notes</button>
+            <button class="tab" role="tab" aria-selected="false">Evidence (3)</button>
+          </div>
+          <div class="tabs-pill mt-4" role="tablist">
+            <button class="tab-pill active" role="tab" aria-selected="true">All</button>
+            <button class="tab-pill" role="tab" aria-selected="false">Active</button>
+            <button class="tab-pill" role="tab" aria-selected="false">Pending</button>
+            <button class="tab-pill" role="tab" aria-selected="false">Archived</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Demo Modal -->
+      <div id="demo-modal" class="modal-backdrop hidden" onclick="closeDemoModal()">
+        <div class="modal medium" onclick="event.stopPropagation()">
+          <div class="modal-header">
+            <h3 class="modal-title">Confirm Action</h3>
+            <button class="modal-close" onclick="closeDemoModal()" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          </div>
+          <div class="modal-content">
+            <p class="font-body text-text-secondary">Are you sure you want to reassign this complaint to another teacher? This action will notify both parties and create a reassignment record.</p>
+            <div class="mt-6 space-y-3">
+              <label class="label">Reason for reassignment</label>
+              <textarea class="input" rows="3" placeholder="Enter reason..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-ghost" onclick="closeDemoModal()">Cancel</button>
+            <button class="btn-primary" onclick="closeDemoModal()">Confirm Reassign</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading & Empty States -->
+    <section class="section border-t border-border-subtle">
+      <div class="mb-8">
+        <h2 class="section-title">Loading & Empty States</h2>
+        <p class="section-desc">Skeleton screens, spinners, and empty state illustrations.</p>
+      </div>
+      
+      <div class="component-grid">
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Spinners</h3>
+          <div class="flex items-center gap-4">
+            <div class="loading-spinner" aria-label="Loading"></div>
+            <div class="loading-spinner large" aria-label="Loading large"></div>
+          </div>
+        </div>
+        
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Skeleton</h3>
+          <div class="space-y-3">
+            <div class="loading-skeleton h-4 w-3/4"></div>
+            <div class="loading-skeleton h-4 w-1/2"></div>
+            <div class="loading-skeleton h-12 w-full"></div>
+            <div class="loading-skeleton h-12 w-full"></div>
+          </div>
+        </div>
+        
+        <div class="card-featured p-6">
+          <h3 class="font-body-medium font-semibold text-text-primary mb-4">Empty State</h3>
+          <div class="empty-state">
+            <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 13h6"/></svg>
+            <p class="empty-state-title">No complaints found</p>
+            <p class="empty-state-description">Get started by submitting your first complaint.</p>
+            <button class="btn-primary mt-4">Submit Complaint</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real-World Compositions -->
+    <section class="section border-t border-border-subtle">
+      <div class="mb-8">
+        <h2 class="section-title">Real-World Compositions</h2>
+        <p class="section-desc">Complete UI patterns composed from the design system.</p>
+      </div>
+      
+      <!-- Complaint Card -->
+      <div class="card-featured p-6 mb-8">
+        <h3 class="font-body-medium font-semibold text-text-primary mb-4">Complaint List Item (Card View)</h3>
+        <div class="card-featured p-4">
+          <div class="flex items-start justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-circle bg-[rgba(94,106,210,0.15)] flex items-center justify-center">
+                <span class="text-accent-violet font-medium">S</span>
+              </div>
+              <div>
+                <p class="font-body-medium font-semibold text-text-primary">Projector not working in Room 301</p>
+                <p class="font-small text-text-tertiary">Submitted by Student Name • Jan 15, 2024</p>
+              </div>
+            </div>
+            <span class="badge-status in_progress">In Progress</span>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="badge-pill">Facilities</span>
+            <span class="badge-pill">Year 2 / Div A</span>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+            <div class="flex items-center gap-4 font-small text-text-tertiary">
+              <span class="flex items-center gap-1"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><clock circle cx="12" cy="12" r="10"/></svg> 2 days left</span>
+              <span class="flex items-center gap-1"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><user circle cx="12" cy="12" r="4"/><path d="M12 14c-3 0-6 2-6 4"/></svg> Dr. Sharma</span>
+            </div>
+            <a href="#" class="btn-ghost size="sm">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Stats Row -->
+      <div class="card-featured p-6 mb-8">
+        <h3 class="font-body-medium font-semibold text-text-primary mb-4">Dashboard Stats Row</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <StatCard title="Total Complaints" value="147" icon="📋" color="total" />
+          <StatCard title="Pending Review" value="23" icon="⏳" color="pending" />
+          <StatCard title="In Progress" value="45" icon="⚡" color="inProgress" />
+          <StatCard title="Resolved" value="79" icon="✅" color="resolved" />
+        </div>
+      </div>
+      
+      <!-- Complaint Detail Header -->
+      <div class="card-featured p-6">
+        <h3 class="font-body-medium font-semibold text-text-primary mb-4">Complaint Detail Header</h3>
+        <div class="space-y-4">
+          <div class="flex items-center gap-3 mb-2 flex-wrap">
+            <span class="font-mono-body font-medium text-accent-violet bg-bg-panel px-2 py-1 rounded-micro border border-border-subtle">ARC-2024-001</span>
+            <span class="badge-status in_progress">In Progress</span>
+            <span class="badge-overdue">Overdue</span>
+            <span class="badge-pill flex items-center gap-1"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><shield x="2" y="2" width="20" height="20" rx="2"/></svg> Against Teacher</span>
+          </div>
+          <h1 class="font-h2 font-semibold text-text-primary">Projector not working in Room 301</h1>
+          <p class="font-body text-text-tertiary">The projector in Room 301 has been flickering for the past week. It makes it difficult to see presentations during lectures. Please fix this as soon as possible.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <section class="section border-t border-border-subtle">
+      <div class="mb-8">
+        <h2 class="section-title">Navigation</h2>
+        <p class="section-desc">Sidebar nav links with active states, mobile responsive drawer.</p>
+      </div>
+      
+      <div class="card-featured p-6">
+        <nav class="w-full max-w-xs space-y-1" role="navigation" aria-label="Sidebar navigation">
+          <a href="#" class="nav-link active"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Dashboard</a>
+          <a href="#" class="nav-link"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> My Complaints</a>
+          <a href="#" class="nav-link"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Submit Complaint</a>
+          <a href="#" class="nav-link"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Assigned Complaints</a>
+          <a href="#" class="nav-link"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Analytics</a>
+          <a href="#" class="nav-link"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Teacher Workload</a>
+          <a href="#" class="nav-link"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Division Assignment</a>
+          <a href="#" class="nav-link"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M1 12h4M19 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> Routing Rules</a>
+          <a href="#" class="nav-link"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> User Management</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Shadows & Elevation -->
+    <section class="section border-t border-border-subtle">
+      <div class="mb-8">
+        <h2 class="section-title">Shadows & Elevation</h2>
+        <p class="section-desc">Consistent depth system using layered shadows.</p>
+      </div>
+      
+      <div class="state-grid">
+        <div class="state-card shadow-subtle"><svg class="icon-lg text-accent-violet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg><div class="label">Subtle</div></div>
+        <div class="state-card shadow-surface"><svg class="icon-lg text-accent-violet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg><div class="label">Surface</div></div>
+        <div class="state-card shadow-elevated"><svg class="icon-lg text-accent-violet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg><div class="label">Elevated</div></div>
+        <div class="state-card shadow-dialog"><svg class="icon-lg text-accent-violet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg><div class="label">Dialog</div></div>
+        <div class="state-card shadow-focus"><svg class="icon-lg text-accent-violet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg><div class="label">Focus</div></div>
+        <div class="state-card shadow-inset"><svg class="icon-lg text-accent-violet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg><div class="label">Inset</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-border-subtle py-8">
+    <div class="container">
+      <p class="text-center font-small text-text-tertiary">AutoResolve Design System • Built with CSS Custom Properties • No Dependencies</p>
+    </div>
+  </footer>
+
+  <script>
+    // Tweaks panel functionality
+    const tweaks = document.getElementById('tweaks');
+    
+    // Density
+    document.querySelectorAll('[data-density]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-density]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const density = btn.dataset.density;
+        document.documentElement.style.setProperty('--space-1', density === 'compact' ? '0.125rem' : density === 'spacious' ? '0.375rem' : '0.25rem');
+        document.documentElement.style.setProperty('--space-2', density === 'compact' ? '0.25rem' : density === 'spacious' ? '0.75rem' : '0.5rem');
+        document.documentElement.style.setProperty('--space-3', density === 'compact' ? '0.375rem' : density === 'spacious' ? '1.125rem' : '0.75rem');
+        document.documentElement.style.setProperty('--space-4', density === 'compact' ? '0.5rem' : density === 'spacious' ? '1.5rem' : '1rem');
+      });
+    });
+    
+    // Accent hue
+    document.querySelectorAll('[data-hue]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-hue]').forEach(b => b.style.borderColor = 'var(--border-standard)');
+        btn.style.borderColor = 'var(--text-primary)';
+        const hue = btn.dataset.hue;
+        const hues = {
+          indigo: { primary: '#5e6ad2', secondary: '#7c5cbf', hover: '#6d7ae0' },
+          violet: { primary: '#7c5cbf', secondary: '#a855f7', hover: '#8b5cf6' },
+          cyan: { primary: '#06b6d4', secondary: '#0ea5e9', hover: '#0891b2' },
+          rose: { primary: '#f43f5e', secondary: '#ec4899', hover: '#e11d48' },
+          emerald: { primary: '#22c55e', secondary: '#10b981', hover: '#16a34a' }
+        };
+        const h = hues[hue];
+        document.documentElement.style.setProperty('--accent-indigo', h.primary);
+        document.documentElement.style.setProperty('--accent-violet', h.secondary);
+        document.documentElement.style.setProperty('--accent-hover', h.hover);
+      });
+    });
+    
+    // Border radius
+    document.querySelectorAll('[data-radius]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-radius]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const radius = btn.dataset.radius;
+        const radii = {
+          sharp: { micro: '0', standard: '2px', comfortable: '4px', card: '6px', panel: '8px', large: '12px' },
+          standard: { micro: '2px', standard: '6px', comfortable: '8px', card: '10px', panel: '14px', large: '18px' },
+          rounded: { micro: '4px', standard: '10px', comfortable: '12px', card: '16px', panel: '20px', large: '24px' }
+        };
+        const r = radii[radius];
+        document.documentElement.style.setProperty('--radius-micro', r.micro);
+        document.documentElement.style.setProperty('--radius-standard', r.standard);
+        document.documentElement.style.setProperty('--radius-comfortable', r.comfortable);
+        document.documentElement.style.setProperty('--radius-card', r.card);
+        document.documentElement.style.setProperty('--radius-panel', r.panel);
+        document.documentElement.style.setProperty('--radius-large', r.large);
+      });
+    });
+    
+    // Reduced motion
+    document.getElementById('reduced-motion').addEventListener('change', (e) => {
+      if (e.target.checked) {
+        document.documentElement.style.setProperty('--transition-fast', '0ms');
+        document.documentElement.style.setProperty('--transition-normal', '0ms');
+        document.documentElement.style.setProperty('--transition-slow', '0ms');
+      } else {
+        document.documentElement.style.setProperty('--transition-fast', '80ms ease');
+        document.documentElement.style.setProperty('--transition-normal', '120ms ease');
+        document.documentElement.style.setProperty('--transition-slow', '200ms ease');
+      }
+    });
+    
+    // Dropdown toggle
+    const dropdownTrigger = document.getElementById('dropdown-trigger');
+    const dropdown = document.getElementById('demo-dropdown');
+    dropdownTrigger.addEventListener('click', () => {
+      dropdown.classList.toggle('hidden');
+      dropdownTrigger.setAttribute('aria-expanded', !dropdown.classList.contains('hidden'));
+    });
+    document.addEventListener('click', (e) => {
+      if (!dropdownTrigger.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.add('hidden');
+        dropdownTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+    
+    // Modal
+    function openDemoModal() {
+      document.getElementById('demo-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDemoModal() {
+      document.getElementById('demo-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    
+    // Stat card component
+    function StatCard({ title, value, icon, color }) {
+      const colors = {
+        total: { bg: 'rgba(94,106,210,0.15)', text: '#5e6ad2', border: 'rgba(94,106,210,0.3)' },
+        pending: { bg: 'rgba(234,179,8,0.15)', text: '#eab308', border: 'rgba(234,179,8,0.3)' },
+        inProgress: { bg: 'rgba(99,102,241,0.15)', text: '#6366f1', border: 'rgba(99,102,241,0.3)' },
+        resolved: { bg: 'rgba(34,197,94,0.15)', text: '#22c55e', border: 'rgba(34,197,94,0.3)' },
+      };
+      const c = colors[color];
+      return `<div class="card-featured relative overflow-hidden p-4"><div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-transparent to-current opacity-10" style="color: ${c.text}"></div><div class="relative"><div class="flex items-start justify-between"><div><p class="font-caption-lg font-semibold text-text-quaternary uppercase tracking-wider">${title}</p><p class="font-h3 font-semibold text-text-primary mt-2">${value}</p></div><div class="p-2 rounded-circle" style="background-color: ${c.bg}; color: ${c.text}">${icon}</div></div></div></div>`;
+    }
+    
+    // Close modal on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDemoModal();
+    });
+  </script>
+</body>
+</html>
