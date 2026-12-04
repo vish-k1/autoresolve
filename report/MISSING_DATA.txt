@@ -1,0 +1,45 @@
+AUTORESOLVE REPORT – MISSING DATA
+
+1. MEMBERS (Seat No / PRN)
+Roneet Patil       – Seat No: ______  PRN: ______
+Vishal Pandharkar  – Seat No: ______  PRN: ______
+Pratik Warkhede    – Seat No: ______  PRN: ______
+Sameer Zine        – Seat No: ______  PRN: ______
+
+2. NAMES
+HOD name: ______
+Principal name: ______
+Kamini Madam full name and role: ______
+
+3. SUBMISSION DATE: __/__/____
+
+4. WEEK NUMBERS (or dates) FOR EACH PHASE
+Topic finalisation, field visit, study of current process: ______
+Google Forms survey and requirement analysis: ______
+System design (architecture, DFD, ER, routing rules): ______
+Back-end development: ______
+Front-end development: ______
+Testing, bug fixing, feedback collection: ______
+Documentation and final presentation: ______
+
+5. FIELD VISIT
+Place (name and address): ______
+Date and time: ______
+People met (e.g. FY/SY/TY students, teachers, office staff): ______
+Number of people: ______
+Members who went: ______
+Observations (4–6 points):
+- ______
+- ______
+- ______
+- ______
+
+6. FILES TO SEND
+[ ] Field visit photo 1 – with students (geotagged)
+[ ] Field visit photo 2 – with staff (geotagged)
+[ ] Screenshot – survey Google Form (questions page)
+[ ] Screenshot – survey responses summary
+[ ] Survey responses CSV
+[ ] Screenshot – feedback Google Form (questions page)
+[ ] Screenshot – feedback responses summary
+[ ] Feedback responses CSV
